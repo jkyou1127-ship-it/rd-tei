@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14111f">
+<title>리듬게임 서열표</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <input id="title" class="title" value="나만의 리듬게임 서열표" aria-label="서열표 제목" maxlength="40">
+  <div class="top-actions">
+    <button id="btnTiers" class="ghost" title="티어 구간 설정">티어 설정</button>
+    <button id="btnBackup" class="ghost" title="백업/복원">백업</button>
+    <button id="btnExport" class="primary">🖼 티어 이미지 저장</button>
+  </div>
+</header>
+
+<main>
+  <form id="addForm" class="add">
+    <input id="newName" placeholder="곡/채보 이름 입력 후 Enter" autocomplete="off" maxlength="60" required>
+    <button class="primary" type="submit">+ 추가</button>
+  </form>
+
+  <div id="status" class="status"></div>
+  <ol id="list" class="list"></ol>
+  <p id="empty" class="empty" hidden>아직 항목이 없어요. 위에서 곡을 추가해 보세요.<br>모든 곡은 <b>10.00</b>에서 시작해서 버튼으로 점수를 깎고 올립니다.</p>
+</main>
+
+<dialog id="dlgTiers">
+  <form method="dialog" id="tiersForm">
+    <h2>티어 구간</h2>
+    <p class="hint">점수가 <b>최소 점수 이상</b>이면 해당 티어. 위에서부터 판정합니다.</p>
+    <div id="tierRows"></div>
+    <div class="row">
+      <button type="button" id="tierAdd" class="ghost">+ 티어 추가</button>
+      <button type="button" id="tierReset" class="ghost">기본값</button>
+      <span class="grow"></span>
+      <button value="cancel" class="ghost">취소</button>
+      <button id="tierSave" value="ok" class="primary">저장</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgBackup">
+  <form method="dialog">
+    <h2>백업 / 복원</h2>
+    <p class="hint">데이터는 이 기기 브라우저(앱)에 자동 저장됩니다. JSON 파일로 옮길 수 있어요.</p>
+    <div class="row">
+      <button type="button" id="bkExport" class="ghost">JSON 내보내기</button>
+      <button type="button" id="bkImport" class="ghost">JSON 불러오기</button>
+      <input type="file" id="bkFile" accept="application/json,.json" hidden>
+    </div>
+    <div class="row"><span class="grow"></span><button value="cancel" class="ghost">닫기</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgPreview">
+  <form method="dialog">
+    <h2>티어 이미지</h2>
+    <div class="preview"><img id="previewImg" alt="티어표 미리보기"></div>
+    <div class="row">
+      <span class="grow"></span>
+      <button value="cancel" class="ghost">닫기</button>
+      <button type="button" id="previewSave" class="primary">저장 / 공유</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" hidden></div>
+<input type="file" id="imgFile" accept="image/*" hidden>
+<script src="app.js"></script>
+</body>
+</html>

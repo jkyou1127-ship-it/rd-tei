@@ -1,0 +1,30 @@
+{
+  "name": "rd-tei",
+  "version": "1.0.0",
+  "description": "나만의 리듬게임 서열표 - 10.0 + 보너스 점수 조정 서열표",
+  "author": "rd-tei",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "serve": "npx http-server web -p 8080 -c-1",
+    "dist:win": "electron-builder --win portable --x64"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/filesystem": "^7.0.0",
+    "@capacitor/share": "^7.0.0",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "io.github.rdtei.app",
+    "productName": "리듬게임 서열표",
+    "artifactName": "rd-tei-${version}-win-x64.${ext}",
+    "files": ["electron/**", "web/**", "!web/sw.js"],
+    "win": { "icon": "build/icon.png", "target": ["portable"] },
+    "directories": { "output": "dist" }
+  }
+}
