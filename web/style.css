@@ -55,3 +55,4 @@ dialog h2{margin:0 0 6px}
 .toast button{background:#111;color:#fff;border:0;padding:4px 10px;border-radius:999px}
 @media(max-width:520px){.item{grid-template-columns:auto 48px 1fr}.thumb{width:48px;height:48px}.top-actions{width:100%}.top-actions button{flex:1}}
 .toast[hidden]{display:none}
+.score{width:6.5em;padding:4px 6px;text-align:right;background:transparent;border-color:transparent;-moz-appearance:textfield}.score:hover{border-color:var(--line)}.score::-webkit-inner-spin-button{display:none}

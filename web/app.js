@@ -78,7 +78,7 @@ function render() {
           <input class="name" value="" maxlength="60" aria-label="이름">
           <span class="tierchip" style="background:${tier.color}">${esc(tier.label)}</span>
           ${tie ? '<span class="warnchip">⚠ 점수 조정 필요</span>' : ''}
-          <span><span class="score">${fmt(sc)}</span><span class="bonus ${it.bonus > 0 ? 'pos' : it.bonus < 0 ? 'neg' : ''}">10.0 ${fmtB(it.bonus)}</span></span>
+          <span><input class="score" type="number" step="0.01" inputmode="decimal" value="${fmt(sc)}" title="점수 직접 입력 (Enter)" aria-label="점수"><span class="bonus ${it.bonus > 0 ? 'pos' : it.bonus < 0 ? 'neg' : ''}">10.0 ${fmtB(it.bonus)}</span></span>
         </div>
         <div class="btns">
           ${STEPS.map((s) => `<button data-act="step" data-v="${s}" class="${s < 0 ? 'dn' : 'up'}">${s > 0 ? '+' : '−'}${(Math.abs(s) / 100).toString().replace(/^0(?=\.)/, '0')}</button>`).join('')}
@@ -113,6 +113,12 @@ $('#list').addEventListener('click', (e) => {
   }
 });
 $('#list').addEventListener('change', (e) => {
+  if (e.target.classList.contains('score')) {
+    const it = state.items.find((x) => x.id === e.target.closest('.item').dataset.id);
+    const v = parseFloat(e.target.value);
+    if (it && isFinite(v)) it.bonus = Math.round(v * 100) - BASE;
+    save(); render(); return;
+  }
   if (!e.target.classList.contains('name')) return;
   const it = state.items.find((x) => x.id === e.target.closest('.item').dataset.id);
   if (it) { it.name = e.target.value.trim() || it.name; save(); render(); }
